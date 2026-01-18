@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Recipe Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+	<div th:replace="fragments/navbar :: body"></div>
+    
+    <div class="container mt-4">
+        <a href="/recipes" class="btn btn-secondary mb-3">← Back to Search</a>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <img th:src="${recipe.image}" class="img-fluid rounded" alt="Recipe">
+            </div>
+            <div class="col-md-6">
+                <h2 th:text="${recipe.title}"></h2>
+                <p><strong>Ready in:</strong> <span th:text="${recipe.readyInMinutes}"></span> minutes</p>
+                <p><strong>Servings:</strong> <span th:text="${recipe.servings}"></span></p>
+                
+				<form method="post" action="/cookbook/save" th:if="${!isSaved}">
+				    <input type="hidden" name="recipeId" th:value="${recipe.id}">
+				    <button type="submit" class="btn btn-warning">Save to Cookbook</button>
+				</form>
+                <span th:if="${isSaved}" class="badge bg-success">Already in Cookbook ✓</span>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <h3>Ingredients</h3>
+            <ul>
+                <li th:each="ingredient : ${recipe.extendedIngredients}" th:text="${ingredient.original}"></li>
+            </ul>
+        </div>
+        
+        <div class="mt-4">
+            <h3>Instructions</h3>
+            <div th:utext="${recipe.instructions}"></div>
+        </div>
+    </div>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

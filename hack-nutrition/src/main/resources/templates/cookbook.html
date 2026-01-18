@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Cookbook</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+	<div th:replace="fragments/navbar :: body"></div>
+    
+    <div class="container mt-4">
+        <h2>My Saved Recipes</h2>
+        
+        <div class="row">
+            <div class="col-md-4 mb-3" th:each="recipe : ${recipes}">
+                <div class="card">
+                    <img th:src="${recipe.imageUrl}" class="card-img-top" alt="Recipe">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${recipe.title}"></h5>
+                        <p class="card-text" th:text="'Calories: ' + ${recipe.calories} + ' kcal'"></p>
+                        <a th:href="@{/recipe/{id}(id=${recipe.recipeId})}" class="btn btn-primary">View</a>
+                        <form method="post" th:action="@{/cookbook/delete/{id}(id=${recipe.id})}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${#lists.isEmpty(recipes)}" class="alert alert-info">
+            No saved recipes yet. Search for recipes and save your favorites!
+        </div>
+    </div>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
